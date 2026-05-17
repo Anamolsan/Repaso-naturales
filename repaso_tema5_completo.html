@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repaso Tema 5 - Naturales 2º Primaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#2ecc71;--blue:#3498db;--orange:#f39c12;--purple:#9b59b6;
+  --red:#e74c3c;--pink:#e91e8c;--bg:#f0f9ff;--card:#fff;--text:#2c3e50;
+  --correct:#27ae60;--wrong:#e74c3c;--shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:60px;}
+
+/* ===== MENU ===== */
+#menu-screen{display:block;}
+#exam-screen{display:none;}
+
+.menu-header{background:linear-gradient(135deg,#2ecc71,#3498db);color:white;text-align:center;padding:36px 20px 28px;position:relative;}
+.menu-header::before{content:'🔬🌿⚗️🔭💡';font-size:28px;display:block;margin-bottom:10px;letter-spacing:6px;}
+.menu-header h1{font-family:'Baloo 2',sans-serif;font-size:2em;font-weight:800;text-shadow:0 2px 4px rgba(0,0,0,0.2);}
+.menu-header p{font-size:1em;opacity:.9;margin-top:6px;}
+
+.menu-grid{max-width:700px;margin:30px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
+.exam-card{background:white;border-radius:20px;padding:24px 20px;box-shadow:var(--shadow);cursor:pointer;transition:all .25s;border-top:6px solid;position:relative;overflow:hidden;}
+.exam-card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(0,0,0,0.15);}
+.exam-card .ec-num{font-family:'Baloo 2',sans-serif;font-size:3em;font-weight:800;opacity:.12;position:absolute;top:-5px;right:14px;}
+.exam-card h2{font-family:'Baloo 2',sans-serif;font-size:1.25em;font-weight:800;margin-bottom:6px;}
+.exam-card p{font-size:.88em;color:#666;line-height:1.4;}
+.exam-card .topics{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.exam-card .tag{padding:3px 10px;border-radius:12px;font-size:.75em;font-weight:700;color:white;}
+.ec1{border-color:#e74c3c;} .ec1 .ec-num,.ec1 .tag{background:#e74c3c;}
+.ec2{border-color:#3498db;} .ec2 .ec-num,.ec2 .tag{background:#3498db;}
+.ec3{border-color:#2ecc71;} .ec3 .ec-num,.ec3 .tag{background:#2ecc71;}
+.ec4{border-color:#9b59b6;} .ec4 .ec-num,.ec4 .tag{background:#9b59b6;}
+.ec5{border-color:#f39c12;} .ec5 .ec-num,.ec5 .tag{background:#f39c12;}
+
+.menu-stars{text-align:center;padding:10px;font-size:.9em;color:#888;}
+
+/* ===== EXAM ===== */
+header{background:linear-gradient(135deg,#2ecc71,#3498db);color:white;text-align:center;padding:20px 20px 16px;}
+header h1{font-family:'Baloo 2',sans-serif;font-size:1.6em;font-weight:800;}
+header p{font-size:.9em;opacity:.9;margin-top:3px;}
+.progress-bar-wrapper{background:rgba(255,255,255,.3);border-radius:20px;height:10px;margin:12px auto 0;max-width:400px;overflow:hidden;}
+.progress-bar{height:100%;background:white;border-radius:20px;transition:width .5s;width:0%;}
+.progress-label{color:white;font-size:.8em;margin-top:4px;opacity:.9;}
+.back-btn{display:inline-block;margin:12px 16px 0;padding:7px 16px;border-radius:20px;border:2px solid white;color:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:.85em;cursor:pointer;background:transparent;transition:all .2s;}
+.back-btn:hover{background:white;color:#2ecc71;}
+
+main{max-width:680px;margin:0 auto;padding:0 14px;}
+.section-title{font-family:'Baloo 2',sans-serif;font-size:1.2em;font-weight:800;color:white;padding:9px 18px;border-radius:12px;margin:18px 0 10px;display:flex;align-items:center;gap:8px;}
+.card{background:var(--card);border-radius:16px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow);border-left:5px solid;animation:slideIn .3s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.q-num{font-size:.72em;font-weight:800;text-transform:uppercase;letter-spacing:1px;opacity:.5;margin-bottom:4px;}
+.q-text{font-size:1.02em;font-weight:700;line-height:1.4;margin-bottom:12px;}
+.write-area{width:100%;border:2.5px dashed #ccc;border-radius:10px;padding:10px 14px;font-family:'Nunito',sans-serif;font-size:1em;resize:none;min-height:58px;transition:border-color .2s;background:#fafafa;}
+.write-area:focus{outline:none;border-color:var(--blue);background:white;}
+.options{display:flex;flex-direction:column;gap:8px;}
+.option-btn{padding:10px 16px;border-radius:10px;border:2.5px solid #e0e0e0;background:white;font-family:'Nunito',sans-serif;font-size:.93em;font-weight:700;text-align:left;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:9px;}
+.option-btn:hover:not(:disabled){border-color:var(--blue);background:#e8f4fd;transform:translateX(3px);}
+.option-btn.correct{border-color:var(--correct);background:#d5f5e3;color:var(--correct);}
+.option-btn.wrong{border-color:var(--wrong);background:#fde8e8;color:var(--wrong);}
+.tf-buttons{display:flex;gap:12px;}
+.tf-btn{flex:1;padding:11px;border-radius:12px;border:3px solid;font-family:'Nunito',sans-serif;font-size:.95em;font-weight:800;cursor:pointer;transition:all .2s;}
+.tf-btn.verdadero{border-color:var(--green);color:var(--green);background:white;}
+.tf-btn.verdadero:hover:not(:disabled){background:var(--green);color:white;}
+.tf-btn.falso{border-color:var(--red);color:var(--red);background:white;}
+.tf-btn.falso:hover:not(:disabled){background:var(--red);color:white;}
+.tf-btn.correct{background:var(--correct);color:white;border-color:var(--correct);}
+.tf-btn.wrong{background:var(--wrong);color:white;border-color:var(--wrong);}
+.feedback{margin-top:10px;padding:8px 14px;border-radius:8px;font-weight:700;font-size:.88em;display:none;}
+.feedback.show{display:block;animation:pop .3s ease;}
+.feedback.ok{background:#d5f5e3;color:var(--correct);}
+.feedback.ko{background:#fde8e8;color:var(--wrong);}
+@keyframes pop{from{transform:scale(.95)}to{transform:scale(1)}}
+.check-btn{margin-top:10px;padding:8px 20px;border-radius:10px;border:none;font-family:'Nunito',sans-serif;font-size:.88em;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#3498db,#2ecc71);color:white;transition:all .2s;box-shadow:0 3px 8px rgba(52,152,219,.3);}
+.check-btn:hover{transform:translateY(-2px);}
+.fill-blank{font-weight:700;line-height:2;}
+.fill-blank input{border:none;border-bottom:3px solid var(--blue);padding:3px 7px;font-family:'Nunito',sans-serif;font-size:1em;font-weight:700;width:120px;text-align:center;background:transparent;color:var(--text);}
+.fill-blank input:focus{outline:none;border-color:var(--purple);}
+.fill-blank input.correct-input{border-color:var(--correct);color:var(--correct);}
+.fill-blank input.wrong-input{border-color:var(--wrong);color:var(--wrong);}
+.classify-container{display:flex;flex-direction:column;gap:9px;}
+.classify-category{border-radius:10px;overflow:hidden;border:2px solid;}
+.classify-label{padding:6px 14px;font-weight:800;font-size:.88em;color:white;}
+.classify-input{padding:8px 14px;width:100%;border:none;font-family:'Nunito',sans-serif;font-size:.93em;background:#fafafa;}
+.classify-input:focus{outline:none;background:white;}
+.match-container{display:flex;gap:16px;}
+.match-col{flex:1;display:flex;flex-direction:column;gap:7px;}
+.match-item{padding:8px 11px;border-radius:10px;border:2px solid;font-weight:700;font-size:.85em;cursor:pointer;transition:all .2s;text-align:center;line-height:1.3;}
+.match-item.left{border-color:var(--blue);background:#e8f4fd;}
+.match-item.right{border-color:var(--orange);background:#fef9e7;}
+.match-item.selected{transform:scale(1.04);box-shadow:0 0 0 3px rgba(52,152,219,.4);}
+.match-item.matched-correct{background:#d5f5e3;border-color:var(--correct);}
+.match-item.matched-wrong{background:#fde8e8;border-color:var(--wrong);}
+.order-list{display:flex;flex-direction:column;gap:8px;}
+.order-item{display:flex;align-items:center;gap:10px;}
+.order-item select{padding:6px 9px;border-radius:8px;border:2px solid #e0e0e0;font-family:'Nunito',sans-serif;font-weight:700;font-size:.88em;cursor:pointer;}
+.order-item select:focus{outline:none;border-color:var(--blue);}
+.order-item-text{font-weight:700;font-size:.92em;}
+#score-panel{display:none;max-width:680px;margin:20px auto;padding:30px;background:white;border-radius:20px;text-align:center;box-shadow:var(--shadow);}
+#score-panel.show{display:block;animation:slideIn .5s ease;}
+.score-emoji{font-size:4em;}
+.score-number{font-family:'Baloo 2',sans-serif;font-size:2.8em;font-weight:800;margin:10px 0;}
+.score-msg{font-size:1.05em;font-weight:700;color:#666;}
+.reset-btn{margin-top:14px;margin-right:8px;padding:12px 26px;border-radius:12px;border:none;background:linear-gradient(135deg,#3498db,#2ecc71);color:white;font-family:'Nunito',sans-serif;font-size:1em;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(46,204,113,.35);transition:all .2s;}
+.reset-btn:hover{transform:translateY(-2px);}
+.menu-return-btn{margin-top:14px;padding:12px 26px;border-radius:12px;border:none;background:linear-gradient(135deg,#e91e8c,#9b59b6);color:white;font-family:'Nunito',sans-serif;font-size:1em;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(233,30,140,.3);transition:all .2s;}
+.menu-return-btn:hover{transform:translateY(-2px);}
+.submit-all-btn{display:block;margin:24px auto 10px;padding:13px 38px;border-radius:14px;border:none;background:linear-gradient(135deg,#e91e8c,#9b59b6);color:white;font-family:'Baloo 2',sans-serif;font-size:1.1em;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(233,30,140,.32);transition:all .2s;}
+.submit-all-btn:hover{transform:translateY(-3px);}
+.cb-group{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.cb-group label{font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<!-- ===== MENU ===== -->
+<div id="menu-screen">
+  <div class="menu-header">
+    <h1>🌍 Repaso Tema 5: La Materia y la Ciencia</h1>
+    <p>2º de Primaria · Elige un examen para practicar 💪</p>
+  </div>
+  <div class="menu-grid">
+    <div class="exam-card ec1" onclick="startExam(1)">
+      <div class="ec-num">1</div>
+      <h2>📝 Examen 1 — El Método Científico</h2>
+      <p>Preguntas sobre los pasos del método científico, experimentos y la ciencia.</p>
+      <div class="topics">
+        <span class="tag">Método científico</span>
+        <span class="tag">Experimentos</span>
+        <span class="tag">Jane Goodall</span>
+      </div>
+    </div>
+    <div class="exam-card ec2" onclick="startExam(2)">
+      <div class="ec-num">2</div>
+      <h2>🧊 Examen 2 — Estados de la Materia</h2>
+      <p>Sólido, líquido, gaseoso. Cambios de estado, calor y frío.</p>
+      <div class="topics">
+        <span class="tag">Sólido</span>
+        <span class="tag">Líquido</span>
+        <span class="tag">Gaseoso</span>
+        <span class="tag">Cambios</span>
+      </div>
+    </div>
+    <div class="exam-card ec3" onclick="startExam(3)">
+      <div class="ec-num">3</div>
+      <h2>🧪 Examen 3 — Mezclas y Sustancias</h2>
+      <p>Sustancias puras, mezclas, disoluciones y cómo separarlas.</p>
+      <div class="topics">
+        <span class="tag">Mezclas</span>
+        <span class="tag">Disoluciones</span>
+        <span class="tag">Separar</span>
+      </div>
+    </div>
+    <div class="exam-card ec4" onclick="startExam(4)">
+      <div class="ec-num">4</div>
+      <h2>🪨 Examen 4 — Los Materiales</h2>
+      <p>Materiales naturales y artificiales. Propiedades: resistente, frágil, rígido, flexible…</p>
+      <div class="topics">
+        <span class="tag">Natural</span>
+        <span class="tag">Artificial</span>
+        <span class="tag">Propiedades</span>
+      </div>
+    </div>
+    <div class="exam-card ec5" onclick="startExam(5)">
+      <div class="ec-num">5</div>
+      <h2>💡 Examen 5 — Luz y Sonido</h2>
+      <p>Fuentes de luz, materiales y la luz. El sonido: grave, agudo, natural, artificial.</p>
+      <div class="topics">
+        <span class="tag">Luz</span>
+        <span class="tag">Sonido</span>
+        <span class="tag">Transparente</span>
+        <span class="tag">Grave/Agudo</span>
+      </div>
+    </div>
+  </div>
+  <div class="menu-stars">⭐ ¡Practica todos los exámenes para estar listo/a! ⭐</div>
+</div>
+
+<!-- ===== EXAM SCREEN ===== -->
+<div id="exam-screen">
+  <header>
+    <button class="back-btn" onclick="goMenu()">← Menú</button>
+    <h1 id="exam-title"></h1>
+    <p id="exam-subtitle"></p>
+    <div class="progress-bar-wrapper"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-label" id="progressLabel">0 preguntas completadas</div>
+  </header>
+  <main id="exam-content"></main>
+</div>
+
+<script>
+// ===================== STATE =====================
+let answered={}, currentExam=0;
+
+function goMenu(){
+  document.getElementById('menu-screen').style.display='block';
+  document.getElementById('exam-screen').style.display='none';
+}
+
+function startExam(n){
+  currentExam=n;
+  answered={};
+  document.getElementById('menu-screen').style.display='none';
+  document.getElementById('exam-screen').style.display='block';
+  let titles=['','📝 Examen 1: El Método Científico','🧊 Examen 2: Estados de la Materia','🧪 Examen 3: Mezclas y Sustancias','🪨 Examen 4: Los Materiales','💡 Examen 5: Luz y Sonido'];
+  document.getElementById('exam-title').textContent=titles[n];
+  document.getElementById('exam-subtitle').textContent='2º de Primaria · ¡Tú puedes! 💪';
+  let content=document.getElementById('exam-content');
+  content.innerHTML=getExamHTML(n);
+  updateProgress();
+  window.scrollTo(0,0);
+}
+
+function updateProgress(){
+  let count=Object.keys(answered).length;
+  let pct=(count/50)*100;
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=count+' de 50 preguntas completadas';
+}
+
+// ===================== HELPERS =====================
+function showHint(fbId,msg){
+  let fb=document.getElementById(fbId);
+  fb.textContent=msg;
+  fb.className='feedback ok show';
+  if(!answered[fbId]){answered[fbId]='hint';updateProgress();}
+}
+
+function checkTF(btn,isCorrect,fbId){
+  let btns=btn.parentElement.querySelectorAll('.tf-btn');
+  btns.forEach(b=>b.disabled=true);
+  let userV=btn.classList.contains('verdadero');
+  let ok=(userV===isCorrect);
+  btn.classList.add(ok?'correct':'wrong');
+  let fb=document.getElementById(fbId);
+  fb.textContent=ok?'✅ ¡Muy bien! Correcto.':'❌ Incorrecto. La respuesta es: '+(isCorrect?'Verdadero':'Falso');
+  fb.className='feedback '+(ok?'ok':'ko')+' show';
+  if(!answered[fbId]){answered[fbId]=ok;updateProgress();}
+}
+
+function checkMC(btn,isCorrect,fbId){
+  let parent=btn.closest('.options');
+  parent.querySelectorAll('.option-btn').forEach(b=>b.disabled=true);
+  btn.classList.add(isCorrect?'correct':'wrong');
+  if(!isCorrect){
+    parent.querySelectorAll('.option-btn').forEach(b=>{
+      if(b.getAttribute('data-correct')==='true') b.classList.add('correct');
+    });
+  }
+  let fb=document.getElementById(fbId);
+  fb.textContent=isCorrect?'✅ ¡Correcto! ¡Muy bien!':'❌ No es correcto. La respuesta correcta está marcada en verde.';
+  fb.className='feedback '+(isCorrect?'ok':'ko')+' show';
+  if(!answered[fbId]){answered[fbId]=isCorrect;updateProgress();}
+}
+
+function checkFill(inputId,answers,fbId){
+  let input=document.getElementById(inputId);
+  let val=input.value.trim().toLowerCase();
+  let ok=answers.some(a=>val.includes(a.toLowerCase()));
+  input.classList.add(ok?'correct-input':'wrong-input');
+  input.disabled=true;
+  let fb=document.getElementById(fbId);
+  fb.textContent=ok?'✅ ¡Correcto!':'❌ Respuesta correcta: '+answers[0];
+  fb.className='feedback '+(ok?'ok':'ko')+' show';
+  if(!answered[fbId]){answered[fbId]=ok;updateProgress();}
+}
+
+function checkCBs(correct,wrong,fbId){
+  let allOk=correct.every(id=>{let el=document.getElementById(id);return el&&el.checked;});
+  let noneWrong=wrong.every(id=>{let el=document.getElementById(id);return el&&!el.checked;});
+  let ok=allOk&&noneWrong;
+  let fb=document.getElementById(fbId);
+  fb.textContent=ok?'✅ ¡Correcto!':'❌ Revisa las respuestas. Solo son correctas: '+correct.join(', ');
+  fb.className='feedback '+(ok?'ok':'ko')+' show';
+  if(!answered[fbId]){answered[fbId]=ok;updateProgress();}
+}
+
+function submitAll(){
+  let score=Object.values(answered).filter(v=>v===true).length;
+  let total=Object.keys(answered).length;
+  let panel=document.getElementById('score-panel');
+  panel.style.display='block';
+  let pct=total>0?score/total:0;
+  let emoji,msg;
+  if(pct>=.9){emoji='🏆';msg='¡Sobresaliente! ¡Eres un/a científico/a!';}
+  else if(pct>=.7){emoji='⭐';msg='¡Muy bien! Estás casi listo/a para el examen.';}
+  else if(pct>=.5){emoji='👍';msg='¡Bien! Repasa un poco más y lo bordas.';}
+  else{emoji='📚';msg='¡Sigue estudiando! ¡Tú puedes!';}
+  document.getElementById('scoreEmoji').textContent=emoji;
+  document.getElementById('scoreNumber').textContent=score+'/'+total+' correctas';
+  document.getElementById('scoreMsg').textContent=msg;
+  panel.scrollIntoView({behavior:'smooth'});
+}
+
+function resetExam(){startExam(currentExam);}
+
+// ===================== MATCH LOGIC =====================
+let matchState={};
+let matchAnswers={};
+
+function initMatch(group,pairs){
+  matchAnswers[group]=pairs;
+  if(!matchState[group]) matchState[group]={left:null,right:null};
+}
+
+function matchClick(el,group){
+  if(el.classList.contains('matched-correct')) return;
+  if(!matchState[group]) matchState[group]={left:null,right:null};
+  let side=el.classList.contains('left')?'left':'right';
+  let prefix='ml-'+group;
+  document.querySelectorAll('.ml-'+group).forEach(i=>i.classList.remove('selected'));
+  document.querySelectorAll('.mr-'+group).forEach(i=>i.classList.remove('selected'));
+  if(side==='left'){
+    document.querySelectorAll('.ml-'+group).forEach(i=>i.classList.remove('selected'));
+    el.classList.add('selected');
+    matchState[group].left=el;
+  } else {
+    document.querySelectorAll('.mr-'+group).forEach(i=>i.classList.remove('selected'));
+    el.classList.add('selected');
+    matchState[group].right=el;
+  }
+  if(matchState[group].left && matchState[group].right){
+    let L=matchState[group].left, R=matchState[group].right;
+    let pairs=matchAnswers[group];
+    let ok=pairs.some(p=>p[0]===L.dataset.id && p[1]===R.dataset.id);
+    L.classList.remove('selected'); R.classList.remove('selected');
+    L.classList.add(ok?'matched-correct':'matched-wrong');
+    R.classList.add(ok?'matched-correct':'matched-wrong');
+    if(!ok){setTimeout(()=>{L.classList.remove('matched-wrong');R.classList.remove('matched-wrong');},1200);}
+    matchState[group].left=null; matchState[group].right=null;
+    let allLeft=document.querySelectorAll('.ml-'+group);
+    if([...allLeft].every(i=>i.classList.contains('matched-correct'))){
+      let fb=document.getElementById('fb-'+group);
+      if(fb){fb.textContent='✅ ¡Perfecto! ¡Todos unidos correctamente!';fb.className='feedback ok show';}
+      if(!answered['fb-'+group]){answered['fb-'+group]=true;updateProgress();}
+    }
+  }
+}
+
+function checkOrder(ids,correctOrder,fbId){
+  let vals=ids.map(id=>document.getElementById(id).value);
+  let ok=vals.every((v,i)=>v===String(correctOrder[i]));
+  let fb=document.getElementById(fbId);
+  fb.textContent=ok?'✅ ¡Perfecto! Orden correcto.':'❌ No es correcto. El orden correcto es: 1, 2, 3, 4.';
+  fb.className='feedback '+(ok?'ok':'ko')+' show';
+  if(!answered[fbId]){answered[fbId]=ok;updateProgress();}
+}
+
+// ===================== EXAM HTML BUILDERS =====================
+
+function secTitle(color,icon,text){
+  return `<div class="section-title" style="background:${color};">${icon} ${text}</div>`;
+}
+
+function card(color,num,content){
+  return `<div class="card" style="border-color:${color};"><div class="q-num">Pregunta ${num}</div>${content}</div>`;
+}
+
+function mcQ(num,color,fbId,question,options){
+  // options: [{emoji, text, correct}]
+  let opts=options.map(o=>`<button class="option-btn" data-correct="${o.correct}" onclick="checkMC(this,${o.correct},'${fbId}')"><span>${o.emoji}</span> ${o.text}</button>`).join('');
+  return card(color,num,`<div class="q-text">${question}</div><div class="options">${opts}</div><div class="feedback" id="${fbId}"></div>`);
+}
+
+function tfQ(num,color,fbId,question,isTrue){
+  return card(color,num,`<div class="q-text">✅❌ ¿Verdadero o Falso?<br>"${question}"</div>
+  <div class="tf-buttons">
+    <button class="tf-btn verdadero" onclick="checkTF(this,${isTrue},'${fbId}')">✅ Verdadero</button>
+    <button class="tf-btn falso" onclick="checkTF(this,${!isTrue},'${fbId}')">❌ Falso</button>
+  </div><div class="feedback" id="${fbId}"></div>`);
+}
+
+function writeQ(num,color,fbId,question,hint){
+  return card(color,num,`<div class="q-text">✏️ ${question}</div>
+  <textarea class="write-area" placeholder="Escribe aquí..."></textarea>
+  <button class="check-btn" onclick="showHint('${fbId}','${hint}')">Ver pista 💡</button>
+  <div class="feedback" id="${fbId}"></div>`);
+}
+
+function fillQ(num,color,fbId,before,after,answers){
+  return card(color,num,`<div class="q-text">✏️ Completa la frase:</div>
+  <p class="fill-blank">${before} <input type="text" id="fi-${fbId}" placeholder="..."> ${after}</p>
+  <button class="check-btn" onclick="checkFill('fi-${fbId}',[${answers.map(a=>`'${a}'`).join(',')}],'${fbId}')">Comprobar ✅</button>
+  <div class="feedback" id="${fbId}"></div>`);
+}
+
+function matchQ(num,color,group,question,lefts,rights,pairs){
+  // pairs: [[leftId, rightId], ...]
+  let leftHTML=lefts.map(l=>`<div class="match-item left ml-${group}" data-id="${l.id}" onclick="matchClick(this,'${group}')">${l.text}</div>`).join('');
+  let rightHTML=rights.map(r=>`<div class="match-item right mr-${group}" data-id="${r.id}" onclick="matchClick(this,'${group}')">${r.text}</div>`).join('');
+  let pairsJS=JSON.stringify(pairs);
+  return card(color,num,`<div class="q-text">🔗 ${question}</div>
+  <div class="match-container">
+    <div class="match-col">${leftHTML}</div>
+    <div class="match-col">${rightHTML}</div>
+  </div>
+  <div class="feedback" id="fb-${group}"></div>
+  <script>initMatch('${group}',${pairsJS});<\/script>`);
+}
+
+function clsQ(num,color,fbId,question,categories,hint){
+  let cats=categories.map(c=>`<div class="classify-category" style="border-color:${c.color};">
+    <div class="classify-label" style="background:${c.color};">${c.icon} ${c.label}</div>
+    <input class="classify-input" type="text" placeholder="Escribe aquí...">
+  </div>`).join('');
+  return card(color,num,`<div class="q-text">🗂️ ${question}</div>
+  <div class="classify-container">${cats}</div>
+  <button class="check-btn" onclick="showHint('${fbId}','${hint}')">Ver respuesta 💡</button>
+  <div class="feedback" id="${fbId}"></div>`);
+}
+
+function scorePanel(){
+  return `<button class="submit-all-btn" onclick="submitAll()">🏁 Ver mi puntuación final</button>
+  <div id="score-panel">
+    <div class="score-emoji" id="scoreEmoji">🌟</div>
+    <div class="score-number" id="scoreNumber"></div>
+    <div class="score-msg" id="scoreMsg"></div><br>
+    <button class="reset-btn" onclick="resetExam()">🔄 Repetir examen</button>
+    <button class="menu-return-btn" onclick="goMenu()">🏠 Volver al menú</button>
+  </div>`;
+}
+
+// ===================== EXAM 1: MÉTODO CIENTÍFICO =====================
+function exam1(){
+  let c='#e74c3c', h='';
+  h+=secTitle('linear-gradient(135deg,#e74c3c,#c0392b)','🔬','El Método Científico');
+
+  h+=card(c,1,`<div class="q-text">📋 ORDENA los pasos del método científico (escribe 1, 2, 3 o 4):</div>
+  <div class="order-list">
+    <div class="order-item"><select id="o1a"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span class="order-item-text">❓ Nos hacemos una pregunta</span></div>
+    <div class="order-item"><select id="o1b"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span class="order-item-text">💡 Obtenemos conclusiones</span></div>
+    <div class="order-item"><select id="o1c"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span class="order-item-text">🔍 Observamos el entorno</span></div>
+    <div class="order-item"><select id="o1d"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span class="order-item-text">⚗️ Realizamos experimentos</span></div>
+  </div>
+  <button class="check-btn" onclick="checkOrder(['o1a','o1b','o1c','o1d'],[2,4,1,3],'fb-ord1')">Comprobar ✅</button>
+  <div class="feedback" id="fb-ord1"></div>`);
+
+  h+=writeQ(2,c,'fb12','¿Por qué los científicos utilizan el método científico?','💡 Los científicos usan el método científico para intentar comprender el mundo que les rodea y responder sus preguntas.');
+  h+=tfQ(3,c,'fb13','El primer paso del método científico es hacer un experimento.',false);
+  h+=mcQ(4,c,'fb14','¿Qué es un experimento?',[
+    {emoji:'📖',text:'Un libro de ciencias',correct:false},
+    {emoji:'⚗️',text:'Una prueba para obtener respuesta a nuestra pregunta',correct:true},
+    {emoji:'📝',text:'Una pregunta que nos hacemos',correct:false}
+  ]);
+  h+=tfQ(5,c,'fb15','Observar es el primer paso del método científico.',true);
+  h+=writeQ(6,c,'fb16','¿Quién fue Jane Goodall y qué estudió?','💡 Jane Goodall fue una científica que estudió la alimentación de los chimpancés. Les ofreció diferentes tipos de comida para observar qué comían.');
+  h+=mcQ(7,c,'fb17','Jane Goodall descubrió que los chimpancés son...',[
+    {emoji:'🥗',text:'Herbívoros (solo comen plantas)',correct:false},
+    {emoji:'🍖',text:'Omnívoros (comen de todo)',correct:true},
+    {emoji:'🥩',text:'Carnívoros (solo comen carne)',correct:false}
+  ]);
+  h+=tfQ(8,c,'fb18','Las conclusiones se obtienen antes de hacer el experimento.',false);
+  h+=writeQ(9,c,'fb19','¿Qué pregunta se haría un científico al ver que el azúcar desaparece en el agua?','💡 Se preguntaría: ¿Por qué no podemos ver el azúcar cuando lo metemos en el agua? ¿Adónde va?');
+  h+=mcQ(10,c,'fb110','¿Cuál es el último paso del método científico?',[
+    {emoji:'🔍',text:'Observar el entorno',correct:false},
+    {emoji:'❓',text:'Hacernos una pregunta',correct:false},
+    {emoji:'💡',text:'Obtener conclusiones',correct:true}
+  ]);
+
+  h+=secTitle('linear-gradient(135deg,#e74c3c,#c0392b)','🧠','Más sobre la ciencia');
+  h+=tfQ(11,c,'fb111','Los científicos observan fenómenos que no saben explicar.',true);
+  h+=mcQ(12,c,'fb112','¿Qué hace un científico después de observar algo curioso?',[
+    {emoji:'😴',text:'Se queda sin hacer nada',correct:false},
+    {emoji:'❓',text:'Se hace una pregunta sobre lo observado',correct:true},
+    {emoji:'🎉',text:'Celebra el descubrimiento',correct:false}
+  ]);
+  h+=writeQ(13,c,'fb113','Explica con tus palabras qué es la ciencia.','💡 La ciencia es el conjunto de conocimientos que los científicos han desarrollado para comprender el mundo.');
+  h+=fillQ(14,c,'fb114','Para responder sus preguntas, los científicos han desarrollado el','.',['método científico','metodo cientifico']);
+  h+=mcQ(15,c,'fb115','¿Cuántos pasos tiene el método científico?',[
+    {emoji:'2️⃣',text:'2 pasos',correct:false},
+    {emoji:'4️⃣',text:'4 pasos',correct:true},
+    {emoji:'6️⃣',text:'6 pasos',correct:false}
+  ]);
+  h+=tfQ(16,c,'fb116','Un experimento siempre da la misma conclusión.',false);
+  h+=writeQ(17,c,'fb117','¿Qué observó Jane Goodall al ofrecer diferentes alimentos a los chimpancés?','💡 Observó que los chimpancés comían tanto plantas como carne (insectos), así que descubrió que son omnívoros.');
+  h+=mcQ(18,c,'fb118','¿Qué necesitamos para hacer un experimento sobre si el sol calienta?',[
+    {emoji:'📚',text:'Un libro sobre el sol',correct:false},
+    {emoji:'☀️',text:'Observar el sol y un papel para comprobar si quema',correct:true},
+    {emoji:'❄️',text:'Hielo y agua fría',correct:false}
+  ]);
+  h+=tfQ(19,c,'fb119','Las personas también pueden ser científicos.',true);
+  h+=writeQ(20,c,'fb120','¿Por qué es importante observar bien antes de hacer una pregunta científica?','💡 Es importante porque la observación nos ayuda a darnos cuenta de cosas extrañas o curiosas que queremos entender mejor.');
+
+  h+=secTitle('linear-gradient(135deg,#e74c3c,#c0392b)','🔭','Repaso general');
+  for(let i=21;i<=50;i++){
+    let bank=[
+      ()=>tfQ(i,c,`fb1${i}`,'El método científico tiene 5 pasos.',false),
+      ()=>mcQ(i,c,`fb1${i}`,'¿Qué hacemos DESPUÉS de hacer un experimento?',[{emoji:'🔍',text:'Observar',correct:false},{emoji:'❓',text:'Preguntar',correct:false},{emoji:'💡',text:'Sacar conclusiones',correct:true}]),
+      ()=>fillQ(i,c,`fb1${i}`,'El segundo paso del método científico es nos hacemos una','.',['pregunta']),
+      ()=>tfQ(i,c,`fb1${i}`,'Observar es fijarse en lo que ocurre a nuestro alrededor.',true),
+      ()=>mcQ(i,c,`fb1${i}`,'¿Cuál es el tercer paso del método científico?',[{emoji:'🔍',text:'Observar',correct:false},{emoji:'⚗️',text:'Realizar experimentos',correct:true},{emoji:'💡',text:'Obtener conclusiones',correct:false}]),
+      ()=>tfQ(i,c,`fb1${i}`,'Jane Goodall estudió a los leones en África.',false),
+      ()=>writeQ(i,c,`fb1${i}`,'¿Qué es una conclusión científica?','💡 Una conclusión es la respuesta que obtenemos después de hacer el experimento. Nos dice si nuestra hipótesis era correcta.'),
+      ()=>mcQ(i,c,`fb1${i}`,'¿De qué nos damos cuenta al observar?',[{emoji:'🎮',text:'De que queremos jugar',correct:false},{emoji:'🌍',text:'De fenómenos del mundo que no sabemos explicar',correct:true},{emoji:'🍕',text:'De que tenemos hambre',correct:false}]),
+      ()=>tfQ(i,c,`fb1${i}`,'Realizar experimentos es el tercer paso del método científico.',true),
+      ()=>fillQ(i,c,`fb1${i}`,'El último paso del método científico es obtenemos','.',['conclusiones']),
+    ];
+    h+=bank[(i-21)%bank.length]();
+  }
+
+  h+=scorePanel();
+  return h;
+}
+
+// ===================== EXAM 2: ESTADOS DE LA MATERIA =====================
+function exam2(){
+  let c='#3498db';
+  let h='';
+  h+=secTitle('linear-gradient(135deg,#3498db,#2980b9)','🧊','Los Estados de la Materia');
+
+  h+=writeQ(1,c,'fb21','¿Qué es la materia? Pon tres ejemplos.','💡 La materia es todo lo que nos rodea: las montañas, las nubes, el agua, el aire, los objetos... Todo está formado por materia.');
+  h+=mcQ(2,c,'fb22','¿En cuántos estados puede encontrarse la materia?',[{emoji:'2️⃣',text:'2 estados',correct:false},{emoji:'3️⃣',text:'3 estados',correct:true},{emoji:'5️⃣',text:'5 estados',correct:false}]);
+  h+=tfQ(3,c,'fb23','El aire es materia en estado gaseoso.',true);
+  h+=mcQ(4,c,'fb24','¿En qué estado está la arena?',[{emoji:'💧',text:'Líquido',correct:false},{emoji:'🪨',text:'Sólido',correct:true},{emoji:'💨',text:'Gaseoso',correct:false}]);
+  h+=tfQ(5,c,'fb25','El agua en su estado natural es un sólido.',false);
+  h+=mcQ(6,c,'fb26','¿Qué le pasa a un metal sólido si lo calentamos muchísimo?',[{emoji:'💨',text:'Se convierte en gas',correct:false},{emoji:'💧',text:'Se convierte en líquido',correct:true},{emoji:'🪨',text:'Se queda igual',correct:false}]);
+  h+=tfQ(7,c,'fb27','La lava de un volcán está en estado líquido.',true);
+  h+=fillQ(8,c,'fb28','La materia','al calentarse o al enfriarse.',['cambia de estado','cambia']);
+  h+=mcQ(9,c,'fb29','Si dejamos agua en el congelador durante horas, ¿qué le pasa?',[{emoji:'💨',text:'Se evapora',correct:false},{emoji:'🧊',text:'Se congela y se convierte en hielo (sólido)',correct:true},{emoji:'🌊',text:'Se queda igual',correct:false}]);
+  h+=writeQ(10,c,'fb210','¿Qué le pasa a un vaso de leche si lo dejas en el congelador varias horas?','💡 La leche se congela y se convierte en un sólido porque el frío hace que cambie de estado líquido a sólido.');
+
+  h+=secTitle('linear-gradient(135deg,#3498db,#2980b9)','🌡️','Cambios de estado');
+  h+=clsQ(11,c,'fb211','Clasifica: nieve, vapor, aceite, piedra, humo, zumo',[{color:'#f39c12',icon:'🪨',label:'SÓLIDO'},{color:'#3498db',icon:'💧',label:'LÍQUIDO'},{color:'#95a5a6',icon:'💨',label:'GASEOSO'}],'💡 Sólido: nieve, piedra. Líquido: aceite, zumo. Gaseoso: vapor, humo.');
+  h+=mcQ(12,c,'fb212','¿Qué necesita el hielo para convertirse en agua?',[{emoji:'❄️',text:'Frío',correct:false},{emoji:'🔥',text:'Calor',correct:true},{emoji:'💨',text:'Viento',correct:false}]);
+  h+=tfQ(13,c,'fb213','El agua se convierte en vapor cuando la calentamos mucho.',true);
+  h+=mcQ(14,c,'fb214','¿Cómo se llama el cambio de líquido a gaseoso?',[{emoji:'🌊',text:'Congelación',correct:false},{emoji:'💨',text:'Evaporación',correct:true},{emoji:'🧊',text:'Solidificación',correct:false}]);
+  h+=tfQ(15,c,'fb215','Cuando el agua se evapora, podemos ver la sal que estaba disuelta en ella.',true);
+  h+=writeQ(16,c,'fb216','Explica qué ocurre cuando calentamos mucho una pieza de metal sólido.','💡 Si calentamos muchísimo una pieza de metal sólido, cambia a estado líquido porque el calor hace que cambie de estado.');
+  h+=mcQ(17,c,'fb217','¿Qué hace falta para que el agua se haga sólida?',[{emoji:'🔥',text:'Calor',correct:false},{emoji:'❄️',text:'Frío',correct:true},{emoji:'💨',text:'Viento',correct:false}]);
+  h+=fillQ(18,c,'fb218','El estado','de la materia ocupa el espacio de su recipiente.',['líquido']);
+  h+=tfQ(19,c,'fb219','Los sólidos no tienen forma propia y se adaptan al recipiente que los contiene.',false);
+  h+=writeQ(20,c,'fb220','¿Qué diferencia hay entre un sólido y un líquido?','💡 Los sólidos tienen forma propia y no se derraman. Los líquidos no tienen forma propia y se adaptan al recipiente donde están.');
+
+  h+=secTitle('linear-gradient(135deg,#3498db,#2980b9)','🔄','Repaso y casos prácticos');
+  h+=matchQ(21,c,'m2estados','Une cada ejemplo con su estado de la materia:',
+    [{id:'a',text:'🧊 Hielo'},{id:'b',text:'💧 Agua'},{id:'c',text:'☁️ Vapor de agua'},{id:'d',text:'🪨 Piedra'},{id:'e',text:'🥛 Leche'}],
+    [{id:'1',text:'Sólido'},{id:'2',text:'Líquido'},{id:'3',text:'Gaseoso'},{id:'4',text:'Sólido'},{id:'5',text:'Líquido'}],
+    [['a','1'],['b','2'],['c','3'],['d','4'],['e','5']]
+  );
+  for(let i=22;i<=50;i++){
+    let bank=[
+      ()=>tfQ(i,c,`fb2${i}`,'El vapor de agua es materia en estado gaseoso.',true),
+      ()=>mcQ(i,c,`fb2${i}`,'¿En qué estado está el chocolate en una tableta?',[{emoji:'💧',text:'Líquido',correct:false},{emoji:'🪨',text:'Sólido',correct:true},{emoji:'💨',text:'Gaseoso',correct:false}]),
+      ()=>fillQ(i,c,`fb2${i}`,'La','se convierte en hielo cuando hace mucho frío.',['agua']),
+      ()=>tfQ(i,c,`fb2${i}`,'Los gases ocupan todo el espacio disponible.',true),
+      ()=>mcQ(i,c,`fb2${i}`,'Si calentamos mucho agua líquida, se convierte en...',[{emoji:'🧊',text:'Hielo',correct:false},{emoji:'💨',text:'Vapor (gas)',correct:true},{emoji:'🪨',text:'Piedra',correct:false}]),
+      ()=>tfQ(i,c,`fb2${i}`,'El aceite de cocina es un líquido.',true),
+      ()=>writeQ(i,c,`fb2${i}`,'¿Qué le pasaría a la leche si la calientas mucho tiempo en el microondas?','💡 El agua de la leche se evaporaría y se convertiría en vapor de agua (estado gaseoso).'),
+      ()=>mcQ(i,c,`fb2${i}`,'¿Cuál de estos es un ejemplo de cambio de sólido a líquido?',[{emoji:'❄️',text:'El agua se congela',correct:false},{emoji:'🧈',text:'La mantequilla se derrite',correct:true},{emoji:'💧',text:'El agua se evapora',correct:false}]),
+      ()=>tfQ(i,c,`fb2${i}`,'La lluvia es agua en estado líquido.',true),
+      ()=>fillQ(i,c,`fb2${i}`,'Cuando el agua se calienta mucho, se convierte en','.',['vapor','gas','vapor de agua']),
+    ];
+    h+=bank[(i-22)%bank.length]();
+  }
+  h+=scorePanel();
+  return h;
+}
+
+// ===================== EXAM 3: MEZCLAS Y SUSTANCIAS =====================
+function exam3(){
+  let c='#2ecc71';
+  let h='';
+  h+=secTitle('linear-gradient(135deg,#2ecc71,#27ae60)','🧪','Mezclas y Sustancias');
+
+  h+=writeQ(1,c,'fb31','¿Qué es una sustancia? Pon un ejemplo.','💡 Una sustancia es cada tipo de materia, como el agua o la plata. Cada sustancia tiene sus propias características.');
+  h+=mcQ(2,c,'fb32','¿Qué se forma cuando combinamos dos o más sustancias?',[{emoji:'💎',text:'Una sustancia pura',correct:false},{emoji:'🥗',text:'Una mezcla',correct:true},{emoji:'🧊',text:'Un sólido',correct:false}]);
+  h+=tfQ(3,c,'fb33','El oro es una sustancia pura.',true);
+  h+=mcQ(4,c,'fb34','Una ensalada es...',[{emoji:'💎',text:'Una sustancia pura',correct:false},{emoji:'🥗',text:'Una mezcla',correct:true},{emoji:'💧',text:'Un líquido',correct:false}]);
+  h+=tfQ(5,c,'fb35','En una disolución no se distinguen sus componentes.',true);
+  h+=mcQ(6,c,'fb36','¿Qué ocurre cuando mezclamos sal con agua?',[{emoji:'🧂',text:'La sal flota en el agua',correct:false},{emoji:'👁️',text:'La sal se disuelve y no se puede ver',correct:true},{emoji:'🪨',text:'La sal se convierte en piedra',correct:false}]);
+  h+=tfQ(7,c,'fb37','Si mezclamos aceite y agua, el aceite se hunde al fondo.',false);
+  h+=writeQ(8,c,'fb38','¿Qué es una disolución? Pon un ejemplo.','💡 Una disolución es una mezcla en la que no se distinguen sus componentes. Por ejemplo: agua con sal o café con leche.');
+  h+=mcQ(9,c,'fb39','¿Cómo se puede separar la arena del agua?',[{emoji:'🔥',text:'Calentando',correct:false},{emoji:'🪣',text:'Con un colador',correct:true},{emoji:'❄️',text:'Congelando',correct:false}]);
+  h+=tfQ(10,c,'fb310','El agua con aceite es una disolución.',false);
+
+  h+=secTitle('linear-gradient(135deg,#2ecc71,#27ae60)','🔍','Tipos de mezclas');
+  h+=mcQ(11,c,'fb311','¿Cómo se separa el agua de la sal?',[{emoji:'🪣',text:'Con un colador',correct:false},{emoji:'☀️',text:'Dejando que el agua se evapore',correct:true},{emoji:'🔽',text:'Con un embudo especial',correct:false}]);
+  h+=tfQ(12,c,'fb312','La leche con cacao es una disolución.',true);
+  h+=mcQ(13,c,'fb313','¿Cómo se separan el agua y el aceite?',[{emoji:'🪣',text:'Con un colador',correct:false},{emoji:'🔽',text:'Con un embudo especial',correct:true},{emoji:'☀️',text:'Evaporando',correct:false}]);
+  h+=clsQ(14,c,'fb314','Clasifica: hielo, batido, oro, ensalada, sopa, agua',[{color:'#3498db',icon:'💎',label:'SUSTANCIAS PURAS'},{color:'#2ecc71',icon:'🥗',label:'MEZCLAS'}],'💡 Sustancias puras: hielo, oro, agua. Mezclas: batido, ensalada, sopa.');
+  h+=tfQ(15,c,'fb315','El azúcar con agua es una disolución porque el azúcar desaparece.',true);
+  h+=mcQ(16,c,'fb316','¿Qué necesitamos para separar la pasta del agua?',[{emoji:'🪣',text:'Un colador',correct:true},{emoji:'🔽',text:'Un embudo especial',correct:false},{emoji:'☀️',text:'Esperar a que se evapore',correct:false}]);
+  h+=writeQ(17,c,'fb317','¿En qué se diferencia una mezcla de una disolución?','💡 En una mezcla se pueden distinguir los componentes a simple vista (como ensalada). En una disolución los componentes no se ven (como el azúcar en agua).');
+  h+=tfQ(18,c,'fb318','Leche con cereales es una disolución.',false);
+  h+=mcQ(19,c,'fb319','¿Qué le pasa al aceite si lo mezclamos con agua?',[{emoji:'🫙',text:'Se mezcla completamente',correct:false},{emoji:'🌊',text:'Se queda en la superficie',correct:true},{emoji:'🪨',text:'Se hace sólido',correct:false}]);
+  h+=writeQ(20,c,'fb320','¿Para qué separar una mezcla? Pon un ejemplo.','💡 Separamos mezclas para obtener cada sustancia por separado. Por ejemplo, separamos la sal del agua para obtener sal para cocinar.');
+
+  h+=secTitle('linear-gradient(135deg,#2ecc71,#27ae60)','🔗','Une y clasifica');
+  h+=matchQ(21,c,'m3sep','Une cada mezcla con el método para separarla:',
+    [{id:'a',text:'🏖️ Arena y agua'},{id:'b',text:'🧂 Sal y agua'},{id:'c',text:'🫙 Aceite y agua'}],
+    [{id:'1',text:'Dejar que el agua se evapore'},{id:'2',text:'Usar un embudo especial'},{id:'3',text:'Usar un colador'}],
+    [['a','3'],['b','1'],['c','2']]
+  );
+  for(let i=22;i<=50;i++){
+    let bank=[
+      ()=>tfQ(i,c,`fb3${i}`,'Una disolución es un tipo de mezcla.',true),
+      ()=>mcQ(i,c,`fb3${i}`,'¿Cuál de estas es una sustancia pura?',[{emoji:'🥗',text:'Ensalada',correct:false},{emoji:'💧',text:'Agua',correct:true},{emoji:'☕',text:'Café con leche',correct:false}]),
+      ()=>fillQ(i,c,`fb3${i}`,'Cuando mezclamos dos o más sustancias, obtenemos una','.',['mezcla']),
+      ()=>tfQ(i,c,`fb3${i}`,'En una mezcla, todas las sustancias desaparecen.',false),
+      ()=>mcQ(i,c,`fb3${i}`,'¿Qué es la limonada?',[{emoji:'💎',text:'Una sustancia pura',correct:false},{emoji:'🍋',text:'Una disolución (mezcla de agua, limón y azúcar)',correct:true},{emoji:'🪨',text:'Un sólido',correct:false}]),
+      ()=>tfQ(i,c,`fb3${i}`,'El café con leche es una mezcla.',true),
+      ()=>writeQ(i,c,`fb3${i}`,'¿Por qué no podemos ver la sal cuando la metemos en agua?','💡 Porque la sal se disuelve en el agua. La mezcla es una disolución y los componentes no se distinguen a simple vista.'),
+      ()=>mcQ(i,c,`fb3${i}`,'¿Cuál de estas mezclas es una disolución?',[{emoji:'🥣',text:'Leche con cereales',correct:false},{emoji:'🧂',text:'Agua con sal',correct:true},{emoji:'🥗',text:'Ensalada',correct:false}]),
+      ()=>tfQ(i,c,`fb3${i}`,'Las sustancias que forman una mezcla se pueden separar.',true),
+      ()=>fillQ(i,c,`fb3${i}`,'Para separar la arena del agua usamos un','.',['colador']),
+    ];
+    h+=bank[(i-22)%bank.length]();
+  }
+  h+=scorePanel();
+  return h;
+}
+
+// ===================== EXAM 4: LOS MATERIALES =====================
+function exam4(){
+  let c='#9b59b6';
+  let h='';
+  h+=secTitle('linear-gradient(135deg,#9b59b6,#8e44ad)','🪨','Los Materiales');
+
+  h+=writeQ(1,c,'fb41','¿Qué son los materiales? Pon tres ejemplos.','💡 Los materiales son la materia con la que se fabrican los objetos que utilizamos. Ejemplos: madera, plástico, vidrio.');
+  h+=mcQ(2,c,'fb42','¿De qué dos tipos son los materiales según su origen?',[{emoji:'🌿',text:'Calientes y fríos',correct:false},{emoji:'🌱',text:'Naturales y artificiales',correct:true},{emoji:'💧',text:'Líquidos y sólidos',correct:false}]);
+  h+=tfQ(3,c,'fb43','La seda es un material natural que viene de los animales.',true);
+  h+=mcQ(4,c,'fb44','¿De dónde viene el corcho?',[{emoji:'🐄',text:'De los animales',correct:false},{emoji:'🌳',text:'De las plantas',correct:true},{emoji:'🏭',text:'Es artificial',correct:false}]);
+  h+=tfQ(5,c,'fb45','El plástico es un material natural.',false);
+  h+=mcQ(6,c,'fb46','¿Qué propiedad tiene un material que soporta grandes pesos sin romperse?',[{emoji:'💔',text:'Frágil',correct:false},{emoji:'💪',text:'Resistente',correct:true},{emoji:'🔄',text:'Flexible',correct:false}]);
+  h+=tfQ(7,c,'fb47','Un material frágil se rompe cuando se cae al suelo.',true);
+  h+=mcQ(8,c,'fb48','¿Qué propiedad tiene un material que no se puede doblar ni torcer?',[{emoji:'🔄',text:'Flexible',correct:false},{emoji:'📏',text:'Rígido',correct:true},{emoji:'🪶',text:'Blando',correct:false}]);
+  h+=tfQ(9,c,'fb49','Un material flexible se puede doblar sin romperse.',true);
+  h+=mcQ(10,c,'fb410','¿Qué propiedad tiene un material que se raya o deforma con facilidad?',[{emoji:'💎',text:'Duro',correct:false},{emoji:'🧸',text:'Blando',correct:true},{emoji:'💪',text:'Resistente',correct:false}]);
+
+  h+=secTitle('linear-gradient(135deg,#9b59b6,#8e44ad)','🔗','Propiedades y objetos');
+  h+=matchQ(11,c,'m4props','Une cada material con su propiedad principal:',
+    [{id:'a',text:'🏺 Porcelana'},{id:'b',text:'🔧 Metal'},{id:'c',text:'🪵 Madera'},{id:'d',text:'🎈 Goma'}],
+    [{id:'1',text:'Resistente'},{id:'2',text:'Rígido'},{id:'3',text:'Flexible'},{id:'4',text:'Frágil'}],
+    [['a','4'],['b','1'],['c','2'],['d','3']]
+  );
+  h+=tfQ(12,c,'fb412','El vidrio es un material frágil.',true);
+  h+=writeQ(13,c,'fb413','¿Cuáles son las propiedades del cristal de una ventana?','💡 El cristal es frágil (se rompe si se cae), rígido (no se dobla) y blando (se raya con facilidad).');
+  h+=mcQ(14,c,'fb414','¿Cuáles son los materiales naturales de esta lista: vidrio, cuero, plastilina, paja, algodón?',[{emoji:'🏭',text:'Vidrio y plastilina',correct:false},{emoji:'🌿',text:'Cuero, paja y algodón',correct:true},{emoji:'🐾',text:'Solo el cuero',correct:false}]);
+  h+=clsQ(15,c,'fb415','Clasifica: seda, plástico, corcho, algodón, vidrio',[{color:'#2ecc71',icon:'🌿',label:'NATURAL'},{color:'#e74c3c',icon:'🏭',label:'ARTIFICIAL'}],'💡 Naturales: seda, corcho, algodón. Artificiales: plástico, vidrio.');
+  h+=tfQ(16,c,'fb416','El algodón es un material natural que viene de las plantas.',true);
+  h+=writeQ(17,c,'fb417','¿Por qué se usa el metal para fabricar llaves?','💡 Porque el metal es resistente y duro. Puede aguantar el uso diario sin romperse ni deformarse.');
+  h+=mcQ(18,c,'fb418','La porcelana es...',[{emoji:'💪',text:'Resistente y flexible',correct:false},{emoji:'💔',text:'Frágil y dura',correct:true},{emoji:'🧸',text:'Blanda y flexible',correct:false}]);
+  h+=tfQ(19,c,'fb419','Un material duro es difícil de rayar o cortar.',true);
+  h+=writeQ(20,c,'fb420','Si quieres fabricar un abanico, ¿qué tipo de material necesitas? ¿Por qué?','💡 Necesitas un material flexible (como la tela o el papel) para que el abanico se pueda doblar y abrir y cerrar fácilmente.');
+
+  h+=secTitle('linear-gradient(135deg,#9b59b6,#8e44ad)','🧐','Repaso de materiales');
+  for(let i=21;i<=50;i++){
+    let bank=[
+      ()=>tfQ(i,c,`fb4${i}`,'El corcho es un material natural procedente de las plantas.',true),
+      ()=>mcQ(i,c,`fb4${i}`,'¿Qué material es artificial?',[{emoji:'🐑',text:'Lana',correct:false},{emoji:'🏭',text:'Plástico',correct:true},{emoji:'🌳',text:'Madera',correct:false}]),
+      ()=>fillQ(i,c,`fb4${i}`,'Los materiales que se doblan sin romperse son','.',['flexibles','flexible']),
+      ()=>tfQ(i,c,`fb4${i}`,'Un tenedor de metal es un material duro.',true),
+      ()=>mcQ(i,c,`fb4${i}`,'¿Cuál de estos es un material natural?',[{emoji:'🏭',text:'Plástico',correct:false},{emoji:'🐄',text:'Cuero (de animal)',correct:true},{emoji:'🔬',text:'Goma sintética',correct:false}]),
+      ()=>tfQ(i,c,`fb4${i}`,'La plastilina es un material natural.',false),
+      ()=>writeQ(i,c,`fb4${i}`,'¿Por qué se usa el vidrio para hacer ventanas?','💡 Porque el vidrio es transparente (deja pasar la luz) aunque también es frágil y rígido.'),
+      ()=>mcQ(i,c,`fb4${i}`,'Un cable eléctrico, ¿cómo debe ser?',[{emoji:'📏',text:'Rígido',correct:false},{emoji:'🔄',text:'Flexible',correct:true},{emoji:'💔',text:'Frágil',correct:false}]),
+      ()=>tfQ(i,c,`fb4${i}`,'La lana es un material natural que viene de los animales.',true),
+      ()=>fillQ(i,c,`fb4${i}`,'Los materiales que no se doblan ni se tuercen son','.',['rígidos','rigidos']),
+    ];
+    h+=bank[(i-21)%bank.length]();
+  }
+  h+=scorePanel();
+  return h;
+}
+
+// ===================== EXAM 5: LUZ Y SONIDO =====================
+function exam5(){
+  let c='#f39c12';
+  let h='';
+  h+=secTitle('linear-gradient(135deg,#f39c12,#e67e22)','💡','La Luz');
+
+  h+=writeQ(1,c,'fb51','¿Para qué sirve la luz? ¿Qué pasaría sin ella?','💡 La luz nos permite distinguir y ver las cosas que nos rodean. Sin luz habría oscuridad y no podríamos ver nada.');
+  h+=mcQ(2,c,'fb52','¿De dónde viene la luz natural?',[{emoji:'💡',text:'De las bombillas',correct:false},{emoji:'☀️',text:'Del sol, las estrellas y los relámpagos',correct:true},{emoji:'🕯️',text:'De las velas',correct:false}]);
+  h+=tfQ(3,c,'fb53','Una bombilla produce luz artificial.',true);
+  h+=mcQ(4,c,'fb54','¿Qué tipo de material deja pasar toda la luz y se puede ver lo que hay detrás?',[{emoji:'⬛',text:'Opaco',correct:false},{emoji:'🌫️',text:'Translúcido',correct:false},{emoji:'👁️',text:'Transparente',correct:true}]);
+  h+=tfQ(5,c,'fb55','La luna produce luz natural propia.',false);
+  h+=mcQ(6,c,'fb56','Las botellas de vidrio de colores, ¿qué tipo de material son respecto a la luz?',[{emoji:'👁️',text:'Transparente',correct:false},{emoji:'🌫️',text:'Translúcido',correct:true},{emoji:'⬛',text:'Opaco',correct:false}]);
+  h+=tfQ(7,c,'fb57','Una caja de cartón es un material opaco.',true);
+  h+=clsQ(8,c,'fb58','Clasifica estas fuentes de luz: sol, bombilla, luciérnaga, mechero, vela, estrella',[{color:'#f39c12',icon:'☀️',label:'LUZ NATURAL'},{color:'#9b59b6',icon:'💡',label:'LUZ ARTIFICIAL'}],'💡 Natural: sol, luciérnaga, estrella. Artificial: bombilla, mechero, vela.');
+  h+=writeQ(9,c,'fb59','¿Qué diferencia hay entre un material transparente y uno translúcido?','💡 El transparente deja pasar toda la luz y se ve todo claramente. El translúcido deja pasar poca luz y no se ve bien lo que hay detrás.');
+  h+=mcQ(10,c,'fb510','¿Cuál de estos es una fuente de luz natural?',[{emoji:'💡',text:'Bombilla',correct:false},{emoji:'⚡',text:'Relámpago',correct:true},{emoji:'🕯️',text:'Vela',correct:false}]);
+
+  h+=secTitle('linear-gradient(135deg,#f39c12,#e67e22)','🔊','El Sonido');
+  h+=writeQ(11,c,'fb511','¿Qué es el sonido? ¿Cómo viaja?','💡 El sonido son ondas invisibles que se producen al hablar o al vibrar objetos. Estas ondas viajan por el aire.');
+  h+=mcQ(12,c,'fb512','¿Cómo son los sonidos graves?',[{emoji:'🔔',text:'Muy agudos y altos',correct:false},{emoji:'🐄',text:'Bajos y profundos, como el mugido de una vaca',correct:true},{emoji:'🎵',text:'Muy rápidos',correct:false}]);
+  h+=tfQ(13,c,'fb513','El mugido de una vaca es un sonido grave.',true);
+  h+=mcQ(14,c,'fb514','Un silbato, ¿qué tipo de sonido produce?',[{emoji:'🔉',text:'Grave',correct:false},{emoji:'📣',text:'Agudo',correct:true},{emoji:'😴',text:'Suave e imperceptible',correct:false}]);
+  h+=tfQ(15,c,'fb515','Los sonidos fuertes nos resultan desagradables.',true);
+  h+=matchQ(16,c,'m5son','Une cada sonido con su tipo:',
+    [{id:'a',text:'🐦 Canto de pájaro'},{id:'b',text:'🚗 Bocina de coche'},{id:'c',text:'🌧️ Lluvia'},{id:'d',text:'🔔 Campana'}],
+    [{id:'1',text:'Natural y agudo'},{id:'2',text:'Artificial y fuerte'},{id:'3',text:'Natural y suave'},{id:'4',text:'Artificial y agudo'}],
+    [['a','1'],['b','2'],['c','3'],['d','4']]
+  );
+  h+=tfQ(17,c,'fb517','El canto de los pájaros es un sonido natural.',true);
+  h+=mcQ(18,c,'fb518','¿Quién produce el sonido en la frase "el pájaro canta"?',[{emoji:'👂',text:'El receptor',correct:false},{emoji:'🐦',text:'El emisor (el pájaro)',correct:true},{emoji:'🌊',text:'Las ondas',correct:false}]);
+  h+=writeQ(19,c,'fb519','¿Qué diferencia hay entre un sonido natural y uno artificial?','💡 Los sonidos naturales los produce la naturaleza (canto de pájaros, truenos, lluvia). Los artificiales los producen las personas o las máquinas (alarmas, coches, campanas).');
+  h+=tfQ(20,c,'fb520','Un sonido débil es muy fuerte y nos resulta desagradable.',false);
+
+  h+=secTitle('linear-gradient(135deg,#f39c12,#e67e22)','🎯','Repaso completo');
+  for(let i=21;i<=50;i++){
+    let bank=[
+      ()=>tfQ(i,c,`fb5${i}`,'La luz nos permite ver las cosas que nos rodean.',true),
+      ()=>mcQ(i,c,`fb5${i}`,'¿Cuál de estos es un material transparente?',[{emoji:'📦',text:'Cartón',correct:false},{emoji:'🪟',text:'Cristal de ventana',correct:true},{emoji:'📗',text:'Libro',correct:false}]),
+      ()=>fillQ(i,c,`fb5${i}`,'Los materiales','dejan pasar poca luz.',['translúcidos','translucidos']),
+      ()=>tfQ(i,c,`fb5${i}`,'El sol es la fuente de luz natural más importante.',true),
+      ()=>mcQ(i,c,`fb5${i}`,'¿Cómo se llama la persona o cosa que produce el sonido?',[{emoji:'👂',text:'Receptor',correct:false},{emoji:'📢',text:'Emisor',correct:true},{emoji:'🌊',text:'Onda',correct:false}]),
+      ()=>tfQ(i,c,`fb5${i}`,'Un tambor produce un sonido agudo.',false),
+      ()=>writeQ(i,c,`fb5${i}`,'¿Por qué la alarma del coche es un sonido artificial?','💡 Porque la produce una máquina fabricada por las personas, no la naturaleza.'),
+      ()=>mcQ(i,c,`fb5${i}`,'¿Qué tipo de sonido produce un violín?',[{emoji:'🔉',text:'Grave y natural',correct:false},{emoji:'🎻',text:'Agudo y artificial',correct:true},{emoji:'🐄',text:'Grave y artificial',correct:false}]),
+      ()=>tfQ(i,c,`fb5${i}`,'Los materiales opacos no dejan pasar la luz.',true),
+      ()=>mcQ(i,c,`fb5${i}`,'¿Cuál de estos es un sonido natural?',[{emoji:'🚗',text:'Bocina de coche',correct:false},{emoji:'⛈️',text:'El trueno',correct:true},{emoji:'📺',text:'La televisión',correct:false}]),
+    ];
+    h+=bank[(i-21)%bank.length]();
+  }
+  h+=scorePanel();
+  return h;
+}
+
+function getExamHTML(n){
+  if(n===1) return exam1();
+  if(n===2) return exam2();
+  if(n===3) return exam3();
+  if(n===4) return exam4();
+  if(n===5) return exam5();
+  return '';
+}
+</script>
+</body>
+</html>
